@@ -87,6 +87,7 @@ void setup(){
 
   // Başlangıç durumu olarak idle state eklenmesi
   stateMachine.setState(&idleState);
+  stateMachine.setIdleState(&idleState);
   
 }
 
