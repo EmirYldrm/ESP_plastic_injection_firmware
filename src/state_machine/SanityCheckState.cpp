@@ -26,6 +26,7 @@ void SanityChechkState::exit()
 boolean SanityChechkState::checkTemperatureSanity()
 {
 
+return false;
     
 }
 
