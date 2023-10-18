@@ -10,10 +10,10 @@ void DropPartState::enter()
     Serial.print("DROP PART STATE ");
 
     for(int i = 0; i < islem.getParcaDusurme(); i++){
-        moveStepperToPosition('k', islem.getPinUzunluk(), 7000.0f, 15000.0f);
-        startMoving();
-        moveStepperToPosition('k', -islem.getPinUzunluk(), 7000.0f, 15000.0f);
-        startMoving();
+       // moveStepperToPosition('k', islem.getPinUzunluk(), 7000.0f, 15000.0f);
+        moveStepper(KALIP_MOTOR, islem.getPinUzunluk(), 7000.0f, 15000.0f);
+       // moveStepperToPosition('k', -islem.getPinUzunluk(), 7000.0f, 15000.0f);
+        moveStepper(KALIP_MOTOR, -islem.getPinUzunluk(), 7000.0f, 15000.0f);
     }
     
     islem.uretilenSayi++;

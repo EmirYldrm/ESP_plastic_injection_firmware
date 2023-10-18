@@ -14,8 +14,7 @@ void StartState::enter()
     Serial.println("start enter fonksiyonu");
 
     homedFlag = false;
-    // Hedef ile anlık sıcaklık erroruna bakıyoruz 
-    int intervalTemp = (int)(currentTemperature1 - setpoint1);
+    
     
     // Error değeri 20'den büyükse beklemeye devam ediyoruz.
     /*if(abs(intervalTemp) > 20){
@@ -23,15 +22,12 @@ void StartState::enter()
         StateMachine::getInstance().setState(new IdleState);
     }*/
 
-    Serial.println("kalip sifirlamasi basladi");
-    homeSerialKalip();
-    delay(100);
-    moveStepperToPosition('k', (islem.getKalipAdim()- HOME_DISTANCE), 5000.0f, 3000.0f);
-    startMoving();
-    delay(100);
-    Serial.println("enjeksiyon sifirlamasi basladi");
-    homeSerialEnjeksiyon();
-    delay(100);
+    
+    
+    
+   // moveStepperToPosition('k', (islem.getKalipAdim()- HOME_DISTANCE), 5000.0f, 3000.0f);
+    moveStepper(KALIP_MOTOR,(islem.getKalipAdim()- HOME_DISTANCE), 5000.0f, 3000.0f);
+    delay(50);
     
     homedFlag = true;
 

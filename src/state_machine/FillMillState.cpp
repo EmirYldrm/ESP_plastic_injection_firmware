@@ -22,8 +22,8 @@ void FillMillState::enter() {
 
   // bu fonksiyon startMoving gerekmez çünkü direk havuz dolum işlemi yapar.
   Serial.print("adim = "); Serial.println(islem.getParcaHacim());
-  fillMillMovement(islem.getdolumHiz(), islem.getParcaHacim(), islem.getdolumHiz() * islem.getEnjeksiyonHelezonFactor());
-
+  //fillMillMovement(islem.getdolumHiz(), islem.getParcaHacim(), islem.getdolumHiz() * islem.getEnjeksiyonHelezonFactor());
+  havuzDolum(islem.getdolumHiz(), islem.getParcaHacim(), islem.getdolumHiz() * islem.getEnjeksiyonHelezonFactor());
 
   
 

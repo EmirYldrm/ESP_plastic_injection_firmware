@@ -25,9 +25,7 @@ void SanityChechkState::exit()
 
 boolean SanityChechkState::checkTemperatureSanity()
 {
-    if(!checkTemperatureRanges())
-    // send error command to gui side
-    return true;
+
     
 }
 

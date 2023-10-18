@@ -14,8 +14,7 @@ void InjectionState::enter()
   delay(10);
   long injectionDistance = islem.getParcaHacim() + islem.getRetruction();
 
-  moveStepperToPosition('e', -injectionDistance, islem.getEnjeksiyonHiz(), islem.getEnjeksiyonHiz()*2);   startMoving();
-  //moveStepperConstantSpeed('e', islem.getEnjeksiyonHiz(), injectionDistance);
+  moveStepper(ENJEKSIYON_MOTOR, -injectionDistance, islem.getEnjeksiyonHiz(), islem.getEnjeksiyonHiz()*2);
  
 }
 void InjectionState::update() {

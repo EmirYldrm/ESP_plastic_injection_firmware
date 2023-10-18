@@ -91,48 +91,47 @@ void moveKalipMotor()
 
     long adim = atol(cmd.next());
     
-    moveStepperToPosition('k', adim, 5000.0f, 5000.5f);
-    startMoving();
+    moveStepper(KALIP_MOTOR, adim, 5000.0f, 5000.0f);
+
 }
 
 void moveEnjeksiyonMotor()
 {
     long adim = atol(cmd.next());
 
-    moveStepperToPosition('e', adim, 5000.0f, 5000.5f);
-    startMoving();
+    moveStepper(ENJEKSIYON_MOTOR, adim, 5000.0f, 5000.0f);
 }
 
 void homeKalipMotor()
 {
-    homeSerialKalip();
+    //homeSerialKalip();
     Serial.println("Kalip motoru sifirlandi kolay gelsin");
 }
 
 void homeEnjeksiyonMotor()
 {
-    homeSerialEnjeksiyon();
+    //homeSerialEnjeksiyon();
     Serial.println("Enjekiyon motoru sifirlandi  kolay gelsin");
 }
 
 void setTemp1()
 {
     float temperature = atof(cmd.next());
-    setTemperatureOf(temperature, NOZZLE_ZONE);
+    //setTemperatureOf(temperature, NOZZLE_ZONE);
     Serial.println(temperature);
 }
 
 void setTemp2()
 {
     float temperature = atof(cmd.next());
-    setTemperatureOf(temperature, MID_ZONE);
+    //setTemperatureOf(temperature, MID_ZONE);
     Serial.println(temperature);
 }
 
 void setTemp3()
 {
     float temperature = atof(cmd.next());
-    setTemperatureOf(temperature, BACK_ZONE);
+    //setTemperatureOf(temperature, BACK_ZONE);
     Serial.println(temperature);}
 
 

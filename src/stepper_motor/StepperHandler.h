@@ -31,7 +31,7 @@ void resetStepperPositions();
 void togetherMovement(float enjHiz, long enjStep, float helHiz, float kalHiz, long kalStep, int waitTime);
 void runConstantSpeed(int whichMotor, float hiz, long steps);
 void havuzDolum(float enjHiz, long enjStep, float helHiz);
-void moveStepper(int whichMotor, long steps, float hiz);
+void moveStepper(int whichMotor, long steps, float hiz, float accel);
 
 
 #endif

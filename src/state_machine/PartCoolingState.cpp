@@ -11,9 +11,8 @@ void PartCoolingState::enter()
 {
     Serial.print("COOLING STATE ");
 
-  moveStepperToPosition('k', DISI_MESAFE, 7000.0f, 7000.0f);
-  startMoving();
-  
+
+  moveStepper(KALIP_MOTOR, DISI_MESAFE, 7000.0f, 7000.0f);
 
   // together hareketi deneneceği için burası iptal edildi.
   //delay(islem.getSogutmaSuresi() * 1000);

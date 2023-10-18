@@ -103,10 +103,11 @@ void havuzDolum(float enjHiz, long enjStep, float helHiz)
     kalip.stop();
 }
 
-void moveStepper(int whichMotor, long steps, float hiz)
+void moveStepper(int whichMotor, long steps, float hiz, float accel)
 {
     if(whichMotor == ENJEKSIYON_MOTOR){
         enjeksiyon.setMaxSpeed(hiz);
+        enjeksiyon.setAcceleration(accel);
         enjeksiyon.move(steps);
 
         while(enjeksiyon.currentPosition() != steps){
@@ -115,6 +116,7 @@ void moveStepper(int whichMotor, long steps, float hiz)
 
     }else if(whichMotor == HELEZON_MOTOR){
         helezon.setMaxSpeed(hiz);
+        helezon.setAcceleration(accel);
         helezon.move(steps);
 
         while(helezon.currentPosition() != steps){
@@ -123,6 +125,7 @@ void moveStepper(int whichMotor, long steps, float hiz)
         
     }else if(whichMotor == KALIP_MOTOR){
         kalip.setMaxSpeed(hiz);
+        kalip.setAcceleration(accel);
         kalip.move(steps);
 
         while(kalip.currentPosition() != steps){
