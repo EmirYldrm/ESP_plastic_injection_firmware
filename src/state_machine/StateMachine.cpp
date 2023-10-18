@@ -57,15 +57,27 @@ State *StateMachine::getAbordState()
   return abordState;
 }
 
+// process iptal edildiğinde tekrardan processin idle durumuna dönmek için tutuyoruz
+void StateMachine::setIdleState(State *state)
+{
+  idleState = state;
+}
+
+State *StateMachine::getIdleState()
+{
+  return idleState;
+}
+
+
 void StateMachine::update() {
   // Update the current state
   if(millis() - stateInterval >= STATE_MACHINE_INTERVAL){  
-    Serial.println("state machine kisminda paused : "); 
+    Serial.println("ILETISIM SAGLAM"); 
     Serial.println(this->isPaused); 
     if (!(this->isPaused) && currentState != nullptr) {
       currentState->update();
     }else 
-      Serial.println("valla null diyor haci");
+      Serial.println("BEKLEMEDE");
     stateInterval = millis();
   }
 }

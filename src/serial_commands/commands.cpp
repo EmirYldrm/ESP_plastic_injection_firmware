@@ -33,7 +33,7 @@ void cancelProcess()
 {
 
     Serial.println("process iptal edildi kolay gelsin");
-    StateMachine::getInstance().setState(new IdleState());
+    StateMachine::getInstance().setState(StateMachine::getInstance().getIdleState());
 
 }
 

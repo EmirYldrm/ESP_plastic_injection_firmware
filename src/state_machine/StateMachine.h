@@ -13,6 +13,7 @@ class StateMachine {
 private:
   State* currentState;
   State* abordState;
+  State* idleState;
   long stateInterval = 0;
 
   boolean isPaused = false;
@@ -30,6 +31,10 @@ public:
   //  işlem durdurulacaks
   void setAbordState(State* State);
   State* getAbordState();
+
+ // process iptal edildiğinde kendi idle durumuna dönecek başlatılmak isteniyorsa tekrardan başlatılacak.
+  void setIdleState(State* State);
+  State* getIdleState();
 
   void update();
 

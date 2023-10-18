@@ -18,6 +18,7 @@ void DropPartState::enter()
     
     islem.uretilenSayi++;
 
+    
     Serial.println(islem.uretilenSayi);
 
     
