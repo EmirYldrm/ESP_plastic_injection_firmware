@@ -1,0 +1,71 @@
+ #include "StateMachine.h"
+
+
+
+// Define the static instance variable
+
+
+StateMachine& StateMachine::getInstance() {
+
+  static StateMachine instance;
+
+  return instance;
+}
+
+StateMachine::StateMachine() : currentState(nullptr) {}
+
+void StateMachine::setState(State* newState) {
+
+  // Exit the current state
+  if (currentState != nullptr) {
+    currentState->exit();
+  }
+
+  // Set the new state
+  currentState = newState;
+
+  // Enter the new state
+  if (currentState != nullptr) {
+    currentState->enter();
+  }
+}
+
+State *StateMachine::getState()
+{
+  
+  return this->currentState;
+}
+
+void StateMachine::setPaused(boolean pause)
+{
+  this->isPaused = pause;
+}
+
+boolean StateMachine::getPaused()
+{
+  return this->isPaused;
+}
+
+// üretim kınmında bir problem olursa önceden belirlenmiş duruma dönülecek.
+void StateMachine::setAbordState(State *state)
+{
+  abordState = state;
+}
+
+State *StateMachine::getAbordState()
+{
+  return abordState;
+}
+
+void StateMachine::update() {
+  // Update the current state
+  if(millis() - stateInterval >= STATE_MACHINE_INTERVAL){  
+    Serial.println("state machine kisminda paused : "); 
+    Serial.println(this->isPaused); 
+    if (!(this->isPaused) && currentState != nullptr) {
+      currentState->update();
+    }else 
+      Serial.println("valla null diyor haci");
+    stateInterval = millis();
+  }
+}
