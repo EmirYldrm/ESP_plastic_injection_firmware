@@ -105,6 +105,8 @@ void havuzDolum(float enjHiz, long enjStep, float helHiz)
 
 void moveStepper(int whichMotor, long steps, float hiz, float accel)
 {
+  resetStepperPositions();
+  Serial.print(steps); Serial.print(" "); Serial.print(hiz); Serial.print(" "); Serial.println(accel);
     if(whichMotor == ENJEKSIYON_MOTOR){
         enjeksiyon.setMaxSpeed(hiz);
         enjeksiyon.setAcceleration(accel);
@@ -136,5 +138,6 @@ void moveStepper(int whichMotor, long steps, float hiz, float accel)
         Serial.println("tanimlanmayan step motor");
         return;
     }
+    resetStepperPositions();
     return;
 }

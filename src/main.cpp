@@ -30,7 +30,17 @@
 
 // State makinesi instance alınması
 StateMachine& stateMachine = StateMachine::getInstance();
-
+StartState startState;
+IdleState idleState;
+FillMillState fillMillState;
+CloseMoldState closeState;
+InjectionState injectionState;
+PartCoolingState coolingState;
+TogetherState togetherState;
+DropPartState dropState;
+OpenMoldState openState;
+RetractionState retractionState;
+RetractionState retractionState2;
 
 void setup(){
 
@@ -56,17 +66,7 @@ void setup(){
   init_commands();
 
   // State'lerin tanımlanması
-  StartState startState;
-  IdleState idleState;
-  FillMillState fillMillState;
-  CloseMoldState closeState;
-  InjectionState injectionState;
-  PartCoolingState coolingState;
-  TogetherState togetherState;
-  DropPartState dropState;
-  OpenMoldState openState;
-  RetractionState retractionState;
-  RetractionState retractionState2;
+
 
 
 /// Together state sonrası
@@ -87,16 +87,15 @@ void setup(){
 
   // Başlangıç durumu olarak idle state eklenmesi
   stateMachine.setState(&idleState);
-  stateMachine.setIdleState(&idleState);
+  //stateMachine.setIdleState(&idleState);
   
 }
 
 void loop(){
-
   stateMachine.update();  // Üretim için kullanılan state machine 
-
+ //Serial.println("cmd sonrasi");
   cmd.readSerial(); // Gui tarafından gelen komutları parse eder
-
+ 
   //tempUpdate(); // Sıcaklık sensörlerinin okunması ve PID  
                 //  parametreleriyle röleleri sürekme için kullanılır
                 
