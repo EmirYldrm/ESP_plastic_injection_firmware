@@ -5,23 +5,19 @@
 #include "Arduino.h"
 #include <string.h>
 #include "SerialCommand.h"
+
 #include "state_machine/StateMachine.h"
 #include "state_machine/StartState.h"
 #include "state_machine/IdleState.h"
-#include "SerialStepper.h"
+
+#include "stepper_motor/StepperHandler.h"
 
 
-#ifndef TEMPERATURECONTROL_H
-  #include "temperature_control/TemperatureControl.h"
-#endif
 
 #ifndef PROCESS_H
     #include "Process.h"
 #endif
 
-#ifndef STEPPER_H
-    #include "stepper.h"
-#endif
 
 /* 
      Komutlar satır satır gelecek (both nl & cr) örneğin : "S1 199 \n S2 300 \n S3 244 \b" 

@@ -5,8 +5,7 @@
 #include "State.h"
 #include "StateMachine.h"
 #include "Process.h"
-#include "temperature_control/TemperatureControl.h"
-#include "temperature_control/TemperatureSensor.h"
+
 
 extern boolean doorStatus;
 extern boolean stopCommand;

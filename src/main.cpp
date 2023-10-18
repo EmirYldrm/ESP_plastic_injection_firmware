@@ -1,20 +1,106 @@
 #include <Arduino.h>
+#include <HardwareSerial.h>
 
-// put function declarations here:
-int myFunction(int, int);
 
-void setup() {
+
+#ifndef PROCESS_H
+  #include "Process.h"
+#endif
+
+
+#ifndef STATEMACHINE_H
+  #include "state_machine/StateMachine.h"
+#endif
+
+#include "state_machine/CloseMoldState.h"
+#include "state_machine/FillMillState.h"
+#include "state_machine/IdleState.h"
+#include "state_machine/InjectionState.h"
+#include "state_machine/PartCoolingState.h"
+#include "state_machine/TogetherState.h"
+#include "state_machine/DropPartState.h"
+#include "state_machine/OpenMoldState.h"
+#include "state_machine/RetractionState.h"
+
+
+#include "serial_commands/SerialCommand.h"
+#include "serial_commands/commands.h"
+
+#include "stepper_motor/StepperHandler.h"
+
+// State makinesi instance alınması
+StateMachine& stateMachine = StateMachine::getInstance();
+
+
+void setup(){
+
   Serial.begin(115200);
-  // put your setup code here, to run once:
-  int result = myFunction(2, 3);
-  Serial.println(result);
+  
+ 
+  //Serial1.println("e 200000 20000");
+  // Kart açıldığında seri haberleşme sağlanana kadar 
+  //  bir şey yapma sonra çalışmaya devam et.
+
+  // *** Esp kullanıldığı için belki sıkıntı olabilir. Fakat olursa commands kısmına "R" komutu ekleyerek resetleme işlemi
+  // gerçekleştirir ve uygulama tekrardan başlar. Böylelikle uygulama ve kart senkronize olmuş olur.
+  while(!Serial.available())  delay(100); 
+
+  Serial.println("Akil\n");
+// Init Fonksiyonları
+
+
+  init_stepper_motors();
+  delay(500);
+
+  
+  init_commands();
+
+  // State'lerin tanımlanması
+  StartState startState;
+  IdleState idleState;
+  FillMillState fillMillState;
+  CloseMoldState closeState;
+  InjectionState injectionState;
+  PartCoolingState coolingState;
+  TogetherState togetherState;
+  DropPartState dropState;
+  OpenMoldState openState;
+  RetractionState retractionState;
+  RetractionState retractionState2;
+
+
+/// Together state sonrası
+  idleState.setNextState(&startState);
+  startState.setNextState(&fillMillState);
+  fillMillState.setNextState(&retractionState);
+  retractionState.setNextState(&closeState);
+
+
+  closeState.setNextState(&injectionState);
+  //enjeksiyondan sonra retraction yapılıyor
+  injectionState.setNextState(&coolingState);
+  coolingState.setNextState(&retractionState2);
+  retractionState2.setNextState(&togetherState);
+  togetherState.setNextState(&dropState);
+  dropState.setNextState(&closeState);
+
+
+  // Başlangıç durumu olarak idle state eklenmesi
+  stateMachine.setState(&idleState);
+  
 }
 
-void loop() {
-  // put your main code here, to run repeatedly:
-}
+void loop(){
 
-// put function definitions here:
-int myFunction(int x, int y) {
-  return x + y;
+  stateMachine.update();  // Üretim için kullanılan state machine 
+
+  cmd.readSerial(); // Gui tarafından gelen komutları parse eder
+
+  //tempUpdate(); // Sıcaklık sensörlerinin okunması ve PID  
+                //  parametreleriyle röleleri sürekme için kullanılır
+                
+
+
+
+
 }
