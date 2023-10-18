@@ -4,7 +4,7 @@
 #include "State.h"
 #include <Arduino.h>
 
-#define STATE_MACHINE_INTERVAL 500
+#define STATE_MACHINE_INTERVAL 100
 
 
 
@@ -31,10 +31,6 @@ public:
   //  işlem durdurulacaks
   void setAbordState(State* State);
   State* getAbordState();
-
- // process iptal edildiğinde kendi idle durumuna dönecek başlatılmak isteniyorsa tekrardan başlatılacak.
-  void setIdleState(State* State);
-  State* getIdleState();
 
   void update();
 
