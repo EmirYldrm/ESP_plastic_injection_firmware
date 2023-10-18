@@ -18,7 +18,11 @@ void DropPartState::enter()
     
     islem.uretilenSayi++;
 
-    
+    if(islem.getHedefSayi() <= islem.uretilenSayi){
+        Serial.println("process hedefine ulasti. Tekrardan baslatin");
+        StateMachine::getInstance().setState(StateMachine::getInstance().getIdleState());
+    }
+
     Serial.println(islem.uretilenSayi);
 
     
