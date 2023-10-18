@@ -32,6 +32,10 @@ public:
   void setAbordState(State* State);
   State* getAbordState();
 
+// process iptal edildiginde tekrardan idle state kısmına gidiyor.
+  void setIdleState(State* State);
+  State* getIdleState();
+
   void update();
 
 private:
