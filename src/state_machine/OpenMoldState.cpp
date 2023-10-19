@@ -12,7 +12,7 @@ void OpenMoldState::enter()
     Serial.println("OPEN STATE ");
 
     //moveStepperToPosition('k', (islem.getKalipAdim() - DISI_MESAFE), 8000.0f, 7000.0f);
-    moveStepper(KALIP_MOTOR, (islem.getKalipAdim() - DISI_MESAFE), 8000.0f, 7000.0f);
+    moveStepper(KALIP_MOTOR, (islem.getKalipAdim() - DISI_MESAFE), 6000.0f, 6000.0f);
 }
 
 void OpenMoldState::update() {

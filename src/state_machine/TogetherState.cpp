@@ -17,7 +17,7 @@ void TogetherState::enter()
 
     Serial.println("Together state basladi");
     //togetherMovememntBeta(islem.getdolumHiz(), islem.getParcaHacim(), islem.getdolumHiz() * islem.getEnjeksiyonHelezonFactor(), 7000.0f, (islem.getKalipAdim() - DISI_MESAFE), islem.getSogutmaSuresi());
-    togetherMovement(islem.getdolumHiz(), islem.getParcaHacim(), islem.getdolumHiz() * islem.getEnjeksiyonHelezonFactor(), 7000.0f, (islem.getKalipAdim() - DISI_MESAFE), islem.getSogutmaSuresi());
+    togetherMovement(islem.getdolumHiz(), islem.getParcaHacim(), islem.getdolumHiz() * islem.getEnjeksiyonHelezonFactor(), 6000.0f, (islem.getKalipAdim() - DISI_MESAFE), islem.getSogutmaSuresi());
     Serial.println("Together state bitti");
 }
 

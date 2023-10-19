@@ -91,7 +91,7 @@ void moveKalipMotor()
 
     long adim = atol(cmd.next());
     
-    moveStepper(KALIP_MOTOR, adim, 5000.0f, 5000.0f);
+    moveStepper(KALIP_MOTOR, adim, 4000.0f, 4000.0f);
 
 }
 

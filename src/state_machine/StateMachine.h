@@ -4,7 +4,7 @@
 #include "State.h"
 #include <Arduino.h>
 
-#define STATE_MACHINE_INTERVAL 100
+#define STATE_MACHINE_INTERVAL 300
 
 
 
