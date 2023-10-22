@@ -11,7 +11,7 @@ void RetractionState::enter()
   Serial.print("RETRUCTION STATE ");
   
 
-  moveStepper(ENJEKSIYON_MOTOR, islem.getRetruction(), 7000.0f, 7000.0f);
+  moveStepper(ENJEKSIYON_MOTOR, islem.getRetruction(), 8000.0f, 8000.0f);
 
 }
 

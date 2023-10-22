@@ -13,7 +13,7 @@ void CloseMoldState::enter() {
   Serial.println("CLOSE MOLD STATE");
 
   //moveStepperToPosition('k', -islem.getKalipAdim(), 8000.0f, 8000.0f);
-  moveStepper(KALIP_MOTOR,-islem.getKalipAdim(), 6000.0f, 6000.0f);
+  moveStepper(KALIP_MOTOR,-islem.getKalipAdim(), 8000.0f, 8000.0f);
   /*kalipKapali = false;
   */
 
