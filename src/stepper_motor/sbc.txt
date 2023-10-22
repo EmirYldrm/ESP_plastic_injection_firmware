@@ -1,0 +1,22 @@
+/*
+movement bir class olacak. Alacağı değerler;
+    -Hangi motor olduğu (AccelStepper cinsinden bir motor),
+    -Adım sayısı,
+    -Hızı,
+    -İvmesi,
+    -tamamlandı bayrağı,
+    -sonraki movement pointeri.
+*/
+
+RunMovement(movement1, movement2, ){
+
+    while((movement1.completed == true && movement1.next == NULL) || movement2.completed == true && movement2.next == NULL){
+        if(movement1.motor.currentPosition() != movement1.stepCount){
+            movement1.motor.run();
+        }else if(movement1.next != NULL){
+            movement1 = movement1.next;
+        }else {
+            movement1.
+        }
+    }
+}

@@ -2,6 +2,7 @@
 #define STEPPER_HANDLER_H
 
 #include <AccelStepper.h>
+#include"movement/Movement.h"
 
 #define ENJEKSIYON_MOTOR      0
 #define HELEZON_MOTOR         1
@@ -32,6 +33,7 @@ void togetherMovement(float enjHiz, long enjStep, float helHiz, float kalHiz, lo
 void runConstantSpeed(int whichMotor, float hiz, long steps);
 void havuzDolum(float enjHiz, long enjStep, float helHiz);
 void moveStepper(int whichMotor, long steps, float hiz, float accel);
+void processAllMovements(Movement& list1, Movement& list2);
 
 
 #endif
