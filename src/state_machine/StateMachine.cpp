@@ -72,12 +72,12 @@ State *StateMachine::getIdleState()
 void StateMachine::update() {
   // Update the current state
   if(millis() - stateInterval >= STATE_MACHINE_INTERVAL){  
-    Serial.println("PLASTIC INJECTION"); 
+    //Serial.println("PLASTIC INJECTION"); 
     Serial.println(this->isPaused); 
     if (!(this->isPaused) && currentState != nullptr) {
       currentState->update();
     }else 
-      Serial.println("BEKLEMEDE !");
+     // Serial.println("BEKLEMEDE !");
     stateInterval = millis();
   }
 }
