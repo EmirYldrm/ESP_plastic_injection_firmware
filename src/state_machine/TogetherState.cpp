@@ -21,10 +21,9 @@ void TogetherState::enter()
    // togetherMovement(islem.getdolumHiz(), islem.getParcaHacim(), islem.getdolumHiz() * islem.getEnjeksiyonHelezonFactor(), 8000.0f, (islem.getKalipAdim() - DISI_MESAFE), islem.getSogutmaSuresi());
     Movement fillMill(enjeksiyon, helezon, islem.getParcaHacim(), islem.getdolumHiz(), islem.getdolumHiz()* islem.getEnjeksiyonHelezonFactor(), 8000.0f);
     
-    Movement openMold(kalip, islem.getKalipAdim(), 8000.0f, 8000.0f);
+    Movement openMold(kalip, (islem.getKalipAdim() - DISI_MESAFE), 8000.0f, 8000.0f);
     
     Movement pinAc1(kalip, islem.getPinUzunluk(), 8000.0f, 8000.0f);
-    
     Movement pinKapat1(kalip, -islem.getPinUzunluk(), 8000.0f, 8000.0f);
     Movement pinAc2(kalip, islem.getPinUzunluk(), 8000.0f, 8000.0f);
     Movement pinKapat2(kalip, -islem.getPinUzunluk(), 8000.0f, 8000.0f);
@@ -38,7 +37,7 @@ void TogetherState::enter()
     pinKapat2.setNextMovement(&closeMold);
     closeMold.setNextMovement(NULL);
 
-
+    processAllMovements(fillMill, openMold);
 
 
     Serial.println("Together state bitti");

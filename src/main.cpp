@@ -81,8 +81,7 @@ void setup(){
   injectionState.setNextState(&coolingState);
   coolingState.setNextState(&retractionState2);
   retractionState2.setNextState(&togetherState);
-  togetherState.setNextState(&dropState);
-  dropState.setNextState(&closeState);
+  togetherState.setNextState(&injectionState);
 
 
   // Başlangıç durumu olarak idle state eklenmesi

@@ -145,23 +145,30 @@ void moveStepper(int whichMotor, long steps, float hiz, float accel)
 void processAllMovements(Movement& mov1, Movement& mov2) {
   Movement* current1 = &mov1;
   Movement* current2 = &mov2;
-  
+   current1->start();
+   current2->start();
   while (current1 || current2) {
       if (current1) {
-          current1->start();
+         
           if (!current1->isCompleted()) {
               current1->updateConstantSpeed();
           } else {
               current1 = current1->getNextMovement();
+              if(current1){
+                current1->start();
+              }
           }
       }
       
       if (current2) {
-          current2->start();
+          
           if (!current2->isCompleted()) {
               current2->update();
           } else {
               current2 = current2->getNextMovement();
+              if(current2){
+                current2->start();
+              }
           }
       }
   }
