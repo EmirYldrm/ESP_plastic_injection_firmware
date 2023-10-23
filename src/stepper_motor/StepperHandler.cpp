@@ -154,9 +154,6 @@ void processAllMovements(Movement& mov1, Movement& mov2) {
               current1->updateConstantSpeed();
           } else {
               current1 = current1->getNextMovement();
-              if(current1){
-                current1->start();
-              }
           }
       }
       
@@ -166,7 +163,8 @@ void processAllMovements(Movement& mov1, Movement& mov2) {
               current2->update();
           } else {
               current2 = current2->getNextMovement();
-              if(current2){
+              if(current2 != NULL){
+                Serial.println("sonraki move");
                 current2->start();
               }
           }
