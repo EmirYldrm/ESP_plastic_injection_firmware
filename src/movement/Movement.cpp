@@ -9,10 +9,12 @@ Movement::Movement(AccelStepper& motor, long steps, float speed, float accelerat
 }
 
 void Movement::start() {
-    Serial.println(totalSteps_);
     motor_.setMaxSpeed(speed_);
     motor_.setAcceleration(acceleration_);
     motor_.move(totalSteps_);
+
+    motor2_.setMaxSpeed(speed2_);
+    motor2_.setAcceleration(acceleration_);
     completed_ = false;
 }
 
