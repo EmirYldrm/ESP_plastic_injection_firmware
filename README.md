@@ -1,3 +1,7 @@
+#Akil Plastik Enjeksiyon Makinesi Firmware
+
+
+
 ## Seri Haberleşme API Komutları
   -Esp32 ile motorlar ve limit switchler kontrol ediliyor. 
   
