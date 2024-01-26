@@ -1,4 +1,4 @@
-# Seri Haberleşme API Komutları
+## Seri Haberleşme API Komutları
   -Esp32 ile motorlar ve limit switchler kontrol ediliyor. 
   
   -Bu komutlar herhangi bir seri 
@@ -6,19 +6,19 @@
   
   -Ayrıca bu listeye farklı komutlar da eklenebilir. Fakat implemente edilmesi gerekmektedir.
   
-## Proses Başlatma/Bitirme Komutları
+### Proses Başlatma/Bitirme Komutları
     'B' : Prosesi başlatma komutu
     'W' : Prosesi bekletme komutu
     'C' : Prosesi iptal etme komutu
     'D' : Proses devam komutu
     'R' : Kartı resetleme komutu
 
-## Sıcaklık Ayar Komutları
+### Sıcaklık Ayar Komutları
     'S1' : Sıcaklık ayarı 1
     'S2' : Sıcaklık ayarı 2
     'S3' : Sıcaklık ayarı 3
 
-## Proses Ayar Komutları
+### Proses Ayar Komutları
     'PH' : Parça hacim komutu 
     'PU' : Prosesin tekrar sayısı ayar komutu
     'PO' : Prosesin oran ayar komutu
