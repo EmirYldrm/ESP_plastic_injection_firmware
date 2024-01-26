@@ -1,7 +1,10 @@
 # Seri Haberleşme API Komutları
-  Esp32 ile motorlar ve limit switchler kontrol ediliyor. Bu komutlar herhangi bir seri 
-  haberleşme gerçekleştirebilen cihazdan bu komutlar vasıtası ile proses ayarı ve kontrol gerçekleştirebilir.
-  Ayrıca bu listeye farklı komutlar da eklenebilir. Fakat implemente edilmesi gerekmektedir.
+  -Esp32 ile motorlar ve limit switchler kontrol ediliyor. 
+  
+  -Bu komutlar herhangi bir seri 
+  haberleşme gerçekleştirebilen cihaz vasıtası ile proses ayarı ve kontrol gerçekleştirilebilir.
+  
+  -Ayrıca bu listeye farklı komutlar da eklenebilir. Fakat implemente edilmesi gerekmektedir.
   
 ## Proses Başlatma/Bitirme Komutları
     'B' : Prosesi başlatma komutu
